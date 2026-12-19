@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: >
+      One row per order with value, payment, delivery and review metrics.
+      Grain: order_id. Includes all statuses; filter on order_status for sales metrics.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_unique_id
+        data_tests: [not_null]
+      - name: order_value
+        description: Items plus freight, in BRL.
+      - name: payment_difference
+        description: amount_paid minus order_value. Non-zero mostly where card interest was added.
+      - name: days_vs_estimate
+        description: Negative = arrived early, positive = arrived late (days vs the promised date).
+      - name: is_late
+        description: 1 if delivered after the estimated date (plus var late_tolerance_days), else 0. Null if not delivered.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+      - name: review_score
+        description: Score of the most recent review for the order (1-5).
+
+  - name: dim_customers
+    description: One row per real customer (customer_unique_id), excluding canceled and unavailable orders.
+    columns:
+      - name: customer_unique_id
+        data_tests: [unique, not_null]
+      - name: lifetime_value
+        data_tests: [non_negative]
+
+  - name: dim_sellers
+    description: One row per seller with revenue, review score and late-delivery rate.
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+
+  - name: mart_monthly_kpis
+    description: Monthly orders, customers, revenue, AOV, late-delivery rate and review score.
+    columns:
+      - name: order_month
+        data_tests: [unique, not_null]
+
+  - name: mart_category_performance
+    description: Revenue, volume, review score and late rate by product category.
+    columns:
+      - name: category
+        data_tests: [unique]
+
+  - name: mart_delivery_impact_on_reviews
+    description: Review scores by how early or late the order arrived versus the promised date.
+    columns:
+      - name: delivery_bucket
+        data_tests: [unique, not_null]

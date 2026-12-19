@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_order_items_summary
+    description: Items rolled up to one row per order.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+
+  - name: int_order_payments_summary
+    description: Payments rolled up to one row per order, with the main payment type.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+
+  - name: int_order_reviews_latest
+    description: Exactly one review per order (the most recent), fixing duplicates in the raw data.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]

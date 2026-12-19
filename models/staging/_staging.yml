@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: stg_olist__orders
+    description: Orders with typed timestamps. One row per order.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_olist__customers')
+                field: customer_id
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [created, approved, invoiced, processing, shipped, delivered, canceled, unavailable]
+      - name: purchased_at
+        data_tests: [not_null]
+
+  - name: stg_olist__order_items
+    description: One row per item in an order.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [order_id, order_item_number]
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_olist__orders')
+                field: order_id
+      - name: product_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_olist__products')
+                field: product_id
+      - name: seller_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_olist__sellers')
+                field: seller_id
+      - name: item_price
+        data_tests: [not_null, non_negative]
+      - name: freight_value
+        data_tests: [not_null, non_negative]
+
+  - name: stg_olist__order_payments
+    description: One row per payment. Orders can be split across several payments.
+    columns:
+      - name: order_id
+        data_tests: [not_null]
+      - name: payment_type
+        description: "'not_defined' appears 3 times in the raw data and is flagged as a warning."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [credit_card, boleto, voucher, debit_card]
+              config:
+                severity: warn
+      - name: payment_value
+        data_tests: [not_null, non_negative]
+
+  - name: stg_olist__order_reviews
+    description: >
+      Raw reviews, typed but not deduplicated. 802 review_ids repeat and 555 orders
+      have more than one review; see int_order_reviews_latest.
+    columns:
+      - name: review_score
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+  - name: stg_olist__customers
+    description: >
+      One row per customer_id. Olist issues a new customer_id per order;
+      customer_unique_id identifies the real person (99,441 ids vs 96,096 people).
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: customer_unique_id
+        data_tests: [not_null]
+
+  - name: stg_olist__products
+    description: Products with English category names from the translation seed.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+      - name: category
+        description: English category; 'unknown' when the source has none, 'untranslated' when the translation is missing.
+        data_tests: [not_null]
+
+  - name: stg_olist__sellers
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]

@@ -1,0 +1,23 @@
+# Copy this file to ~/.dbt/profiles.yml (or keep it in the project folder as profiles.yml,
+# which is git-ignored) and fill in your Google Cloud project ID.
+#
+#   dbt build                 -> runs on DuckDB on your laptop (no account needed)
+#   dbt build --target bq     -> runs on BigQuery (sandbox works, no credit card)
+
+olist_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: olist.duckdb
+      threads: 4
+
+    bq:
+      type: bigquery
+      method: oauth            # run `gcloud auth application-default login` once first
+      project: YOUR_GCP_PROJECT_ID
+      dataset: olist           # dbt adds _staging, _intermediate, _marts to this name
+      location: EU
+      threads: 4
+      job_execution_timeout_seconds: 300
+      priority: interactive

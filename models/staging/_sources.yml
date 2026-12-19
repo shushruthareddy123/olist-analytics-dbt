@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: olist
+    description: >
+      Brazilian E-Commerce Public Dataset by Olist (about 100k orders, 2016-2018).
+      Loaded as text by scripts/load_to_duckdb.py or scripts/load_to_bigquery.py.
+    schema: "{{ var('raw_schema') }}"
+    tables:
+      - name: orders
+        description: One row per order with status and lifecycle timestamps.
+        columns:
+          - name: order_id
+            data_tests: [unique, not_null]
+      - name: order_items
+        description: One row per item in an order.
+      - name: order_payments
+        description: One row per payment used for an order (an order can have several).
+      - name: order_reviews
+        description: Customer reviews. Not unique per order or per review_id in the raw data.
+      - name: customers
+        description: One row per customer_id. A real person (customer_unique_id) can have several.
+        columns:
+          - name: customer_id
+            data_tests: [unique, not_null]
+      - name: products
+        columns:
+          - name: product_id
+            data_tests: [unique, not_null]
+      - name: sellers
+        columns:
+          - name: seller_id
+            data_tests: [unique, not_null]

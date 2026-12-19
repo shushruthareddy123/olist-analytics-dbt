@@ -1,0 +1,16 @@
+# dbt
+target/
+dbt_packages/
+logs/
+profiles.yml
+
+# local database and data (download the CSVs yourself, see README)
+*.duckdb
+*.duckdb.wal
+data/raw/*.csv
+data/ai/
+
+# Python
+__pycache__/
+.venv/
+.env
