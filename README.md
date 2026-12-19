@@ -1,4 +1,4 @@
-# Olist E-commerce Analytics with dbt and BigQuery
+#   Olist E-commerce Analytics with dbt and BigQuery
 
 An end-to-end analytics pipeline for 100k real orders from Olist, a Brazilian online marketplace.
 Raw CSV files are loaded into a warehouse, cleaned and modelled with **dbt**, checked by **62 automated data tests**, and turned into tables a Power BI dashboard can read.
