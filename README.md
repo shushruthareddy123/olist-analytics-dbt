@@ -78,7 +78,7 @@ The tests do not just pass: four of them are set to **warn** because they found 
 About 10% of reviews are 1–2 stars, and the comments are free text in Portuguese. `ai/classify_reviews.py` sends a sample of these comments to Google's Gemini API and gets back a complaint theme (late delivery, wrong item, damaged, poor quality, seller problem, other) plus a short English summary. That turns unreadable text into a column you can count and chart.
 
 - Only review text is sent, never customer data.
-- The script checks every answer: unknown themes become `other`, and IDs the model did not receive are dropped.
+- The script checks every answer: unknown themes become `other` and IDs the model did not receive are dropped.
 - `--dry-run` tests the whole pipeline with a keyword rule instead of the API.
 
 ```bash
@@ -150,6 +150,3 @@ dbt docs generate --profiles-dir . && dbt docs serve --profiles-dir .
 
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), published on Kaggle under CC BY-NC-SA 4.0. The data is not included in this repository.
 
-## How this project was built
-
-I built this project with help from Claude, an AI assistant, which wrote the first version of the code. I reviewed every model and test, ran the pipeline, and checked the results against the data.
