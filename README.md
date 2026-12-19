@@ -5,7 +5,7 @@ Raw CSV files are loaded into a warehouse, cleaned and modelled with **dbt**, ch
 
 The same project runs on **BigQuery** (cloud) and on **DuckDB** (locally, no account needed).
 
-**Main finding:** delivery timing drives customer satisfaction. Orders that arrive more than a week late average **1.7 stars**, against **4.3 stars** for orders that arrive early. 80% of reviews on very late orders are negative.
+**Main finding:** delivery timing drives customer satisfaction. Orders that arrive more than a week late average **1.7 stars** against **4.3 stars** for orders that arrive early. 80% of reviews on very late orders are negative.
 
 ![Review score by delivery timing](docs/images/reviews_by_delivery_timing.png)
 
